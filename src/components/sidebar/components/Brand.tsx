@@ -9,7 +9,7 @@ export function SidebarBrand() {
   return (
     <Flex alignItems="center" flexDirection="column">
       <Text fontWeight="bold" fontSize="2xl" color={textColor} mt="30px">
-        Health-Data violation
+       Student Data Management
       </Text>
       <Text fontWeight="semibold" fontStyle="italic" fontSize="sm" color={textColor} mt="4px" mb="20px">
        Proof of concept
