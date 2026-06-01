@@ -451,7 +451,7 @@ export default function StudentDataPage() {
   };
 
   /* =========================
-     HANDLE DELETE RECORD
+     HANDLE DELETE RECORD - ✅ FIXED
   ========================= */
   const handleDeleteRecord = async (recordId: string) => {
     if (!confirm('Are you sure you want to delete this record?')) return;
@@ -462,11 +462,15 @@ export default function StudentDataPage() {
         headers: { 'Authorization': session.fetch.toString().includes('DPoP') ? 'DPoP' : '' }
       });
       
-      await loadStudentRecords(`${await getPodUrlAll(session.info.webId!, { fetch: session.fetch })[0]}${HEALTH_FOLDER}`);
+      // ✅ FIX: Store podUrls in variable first, then access [0]
+      const podUrls = await getPodUrlAll(session.info.webId!, { fetch: session.fetch });
+      const baseUrl = podUrls[0];
+      await loadStudentRecords(`${baseUrl}${HEALTH_FOLDER}`);
       
       toast({ title: 'Record deleted', status: 'success', duration: 3000 });
       setShowDetailModal(false);
     } catch (e) {
+      console.error('Delete failed:', e);
       toast({ title: 'Delete failed', status: 'error', duration: 3000 });
     }
   };
