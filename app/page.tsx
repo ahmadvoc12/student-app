@@ -672,7 +672,7 @@ export default function StudentDataPage() {
         isCentered
       >
         <ModalOverlay />
-        <ModalContent>
+        <ModalContent bg="white">
           <ModalHeader>
             {selectedRecord ? 'Edit Student Data' : 'Add New Student Data'}
           </ModalHeader>
@@ -721,7 +721,7 @@ export default function StudentDataPage() {
         isCentered
       >
         <ModalOverlay />
-        <ModalContent>
+        <ModalContent bg="white">
           <ModalHeader>
             <Flex justify="space-between" align="center">
               <Text>Student Details</Text>
@@ -819,7 +819,7 @@ export default function StudentDataPage() {
       {/* CONSENT MODAL */}
       <Modal isOpen={showConsent} onClose={() => {}} isCentered closeOnOverlayClick={false}>
         <ModalOverlay />
-        <ModalContent>
+        <ModalContent bg="white">
           <ModalHeader>Data Access Permissions</ModalHeader>
           <ModalCloseButton isDisabled />
           <ModalBody>
